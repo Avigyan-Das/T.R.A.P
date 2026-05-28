@@ -1,0 +1,53 @@
+@startuml
+title TRAP Protocol: QKD Manifold Healer - Activity Diagram
+
+|Alice (Encoder)|
+start
+:Input Plaintext Message;
+:Lookup Random Bipolar HVs from Codebook;
+:Apply Circular Shift per Character Position;
+:Superposition (Sum) of all shifted HVs;
+:Threshold Sum to Binary (0/1);
+:Transmit 10,000-D Vector via Quantum Channel;
+
+|Quantum Channel (Eve)|
+:Intercept-Resend Attack Simulation;
+:Randomly Flip Bits based on QBER Rate;
+note right
+  Simulates Eve measuring photons 
+  and collapsing quantum states.
+end note
+:Deliver Noisy Vector to Bob;
+
+|Bob (Healer & Decoder)|
+:Receive Noisy 10,000-D Vector;
+
+fork
+  :**Path A: Raw Decoding**;
+  :Direct Majority-Vote Decode;
+  :Calculate Raw Accuracy;
+fork again
+  :**Path B: Neural Healing**;
+  if (Pre-trained Model Exists?) then (yes)
+    :Load Denoising Autoencoder (DAE);
+  else (no)
+    :Generate Training Data (Random Strings);
+    :Train DAE (Bottleneck Architecture);
+    :Save Model Weights;
+  endif
+  :Run Noisy Vector through DAE;
+  :Threshold Output Probs to Binary;
+  :Perform Majority-Vote Decode on Healed Vector;
+  :Calculate Healed Accuracy;
+fork again
+  :**Path C: Manifold Projection**;
+  :Decode Noisy Vector;
+  :Re-encode Text using Shared Codebook;
+  :Calculate Re-encoded Accuracy;
+end merge
+
+:Compare Metrics (Bit Errors & Char Accuracy);
+:Output Results to Console and results_real.txt;
+stop
+
+@enduml

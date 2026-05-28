@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAP Protocol — QKD Manifold Healer</title>
+    <meta name="description"
+        content="Live QKD Holographic Manifold Reconstruction simulation and proof-of-work dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="quantumCanvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Top Bar -->
+    <nav id="mainNav">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="12" stroke="url(#ng)" stroke-width="2" fill="none" />
+                    <circle cx="14" cy="14" r="5" fill="url(#ng)" />
+                    <defs>
+                        <linearGradient id="ng" x1="0" y1="0" x2="28" y2="28">
+                            <stop stop-color="#00f0ff" />
+                            <stop offset="1" stop-color="#b94fff" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span>TRAP Protocol</span>
+        </div>
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="simulation" onclick="switchTab('simulation')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Simulation
+            </button>
+            <button class="tab-btn" data-tab="docs" onclick="switchTab('docs')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Documentation
+            </button>
+        </div>
+        <div class="nav-status">
+            <div class="status-dot"></div>
+            <span>System Online</span>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- TAB 1: SIMULATION (Main)                               -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div id="tab-simulation" class="tab-content active">
+
+        <!-- Controls -->
+        <div class="sim-controls glass-card">
+            <div class="control-group">
+                <label>Message to Transmit</label>
+                <input type="text" id="simMessage" value="Hello Quantum World" maxlength="30" class="sim-input">
+            </div>
+            <div class="control-group">
+                <label>Attack Rate (QBER)</label>
+                <div class="slider-wrap">
+                    <input type="range" id="simQBER" min="5" max="50" value="35" class="sim-slider">
+                    <span id="qberValue" class="slider-val">35%</span>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>Vector Dimension (D)</label>
+                <div class="slider-wrap">
+                    <input type="range" id="simDim" min="500" max="10000" value="10000" step="500" class="sim-slider">
+                    <span id="dimValue" class="slider-val">10,000</span>
+                </div>
+            </div>
+            <button id="runSimBtn" class="btn-primary" onclick="runSimulation()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                <span>Run Simulation</span>
+            </button>
+        </div>
+
+        <!-- Pipeline Steps -->
+        <div class="pipeline">
+
+            <!-- ─── STEP 1: Alice's Encoding ─── -->
+            <div class="step glass-card" id="step-encode">
+                <div class="step-head">
+                    <div class="step-num cyan">01</div>
+                    <div class="step-title">
+                        <h3>Alice — Holographic Encoding</h3>
+                        <p>Alice converts her plaintext message into a Hyperdimensional Vector using Circular-Shift
+                            Superposition encoding.</p>
+                    </div>
+                    <div class="step-badge" id="encode-badge">Waiting</div>
+                </div>
+                <div class="step-body" id="encode-body">
+                    <div class="proof-row">
+                        <div class="proof-block">
+                            <div class="proof-label">Input Plaintext</div>
+                            <div class="proof-mono large cyan" id="alicePlaintext">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Message Length</div>
+                            <div class="proof-mono large" id="aliceMsgLen">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Vector Dimension (D)</div>
+                            <div class="proof-mono large" id="aliceDim">—</div>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Character → HV Mapping (first 8 chars)</div>
+                            <div class="char-map" id="charMapDisplay"></div>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Alice's Clean Hyperdimensional Vector <span class="dim-tag"
+                                    id="cleanDimTag"></span></div>
+                            <canvas id="cleanVecCanvas" height="70"></canvas>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Binary Snapshot (first 200 bits)</div>
+                            <div class="bit-grid" id="cleanBitGrid"></div>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block">
+                            <div class="proof-label">Ones Count</div>
+                            <div class="proof-mono" id="cleanOnes">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Zeros Count</div>
+                            <div class="proof-mono" id="cleanZeros">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Balance Ratio</div>
+                            <div class="proof-mono" id="cleanBalance">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-arrow">
+                <div class="arrow-pulse"></div>
+            </div>
+
+            <!-- ─── STEP 2: Quantum Channel Transmission ─── -->
+            <div class="step glass-card" id="step-channel">
+                <div class="step-head">
+                    <div class="step-num purple">02</div>
+                    <div class="step-title">
+                        <h3>Quantum Channel — Photon Transmission</h3>
+                        <p>Alice sends the HV as photon states. Each dimension maps to a polarization/phase qubit sent
+                            over the channel.</p>
+                    </div>
+                    <div class="step-badge" id="channel-badge">Waiting</div>
+                </div>
+                <div class="step-body" id="channel-body">
+                    <div class="proof-row">
+                        <div class="proof-block">
+                            <div class="proof-label">Total Qubits Sent</div>
+                            <div class="proof-mono large" id="qubitsSent">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Encoding Basis</div>
+                            <div class="proof-mono" id="encodingBasis">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Channel Status</div>
+                            <div class="proof-mono green" id="channelStatus">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-arrow">
+                <div class="arrow-pulse red"></div>
+            </div>
+
+            <!-- ─── STEP 3: Eve's Intercept-Resend Attack ─── -->
+            <div class="step glass-card" id="step-attack">
+                <div class="step-head">
+                    <div class="step-num red">03</div>
+                    <div class="step-title">
+                        <h3>Eve — Intercept-Resend Attack</h3>
+                        <p>Eve intercepts photons, measures them (collapsing their state), and resends. This causes
+                            irreversible bit flips.</p>
+                    </div>
+                    <div class="step-badge" id="attack-badge">Waiting</div>
+                </div>
+                <div class="step-body" id="attack-body">
+                    <div class="proof-row">
+                        <div class="proof-block">
+                            <div class="proof-label">Configured Attack Rate</div>
+                            <div class="proof-mono large red" id="atkRate">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Bits Flipped</div>
+                            <div class="proof-mono large red" id="bitsFlipped">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Actual QBER</div>
+                            <div class="proof-mono large red" id="actualQBER">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Bits Surviving</div>
+                            <div class="proof-mono large green" id="bitsSurviving">—</div>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Bob's Received (Mangled) Vector</div>
+                            <canvas id="noisyVecCanvas" height="70"></canvas>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Bit Difference Map <span class="red-tag">Red = Flipped by
+                                    Eve</span></div>
+                            <canvas id="diffCanvas" height="40"></canvas>
+                        </div>
+                    </div>
+                    <div class="proof-row" style="display: none;">
+                        <div class="proof-block full">
+                            <div class="proof-label">Naive Decoding Attempt (Without Any Healing)</div>
+                            <div class="decode-compare">
+                                <div class="decode-line">
+                                    <span class="decode-label">Original:</span>
+                                    <span class="proof-mono cyan" id="naiveOriginal">—</span>
+                                </div>
+                                <div class="decode-line">
+                                    <span class="decode-label">Decoded from noisy HV:</span>
+                                    <span class="proof-mono" id="naiveDecoded">—</span>
+                                </div>
+                                <div class="decode-line">
+                                    <span class="decode-label">Character Accuracy:</span>
+                                    <span class="proof-mono" id="naiveAccuracy">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="step-arrow">
+                <div class="arrow-pulse green"></div>
+            </div>
+
+            <!-- ─── STEP 4: Neural Manifold Healing ─── -->
+            <div class="step glass-card" id="step-heal">
+                <div class="step-head">
+                    <div class="step-num green">04</div>
+                    <div class="step-title">
+                        <h3>Bob — Manifold Healing (Decode → Re-encode)</h3>
+                        <p>Bob decodes the noisy HV using only the shared codebook (majority vote per character), then
+                            re-encodes the decoded text to produce a clean vector. No access to Alice's original.</p>
+                    </div>
+                    <div class="step-badge" id="heal-badge">Waiting</div>
+                </div>
+                <div class="step-body" id="heal-body">
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Healed Vector (After Manifold Projection)</div>
+                            <canvas id="healedVecCanvas" height="70"></canvas>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Healing Diff Map <span class="green-tag">Corrected bits
+                                    shown</span></div>
+                            <canvas id="healDiffCanvas" height="40"></canvas>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block">
+                            <div class="proof-label">Bits Corrected</div>
+                            <div class="proof-mono large green" id="bitsCorrected">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Residual Errors</div>
+                            <div class="proof-mono large" id="residualErrors">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Residual Error %</div>
+                            <div class="proof-mono large green" id="residualPct">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Correction Rate</div>
+                            <div class="proof-mono large green" id="correctionRate">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-arrow">
+                <div class="arrow-pulse green"></div>
+            </div>
+
+            <!-- ─── STEP 5: Final Decoding & Verdict ─── -->
+            <div class="step glass-card" id="step-verdict">
+                <div class="step-head">
+                    <div class="step-num gold">05</div>
+                    <div class="step-title">
+                        <h3>Final Decoding & Verification</h3>
+                        <p>Bob decodes the healed HV back to plaintext and compares against Alice's original message.
+                        </p>
+                    </div>
+                    <div class="step-badge" id="verdict-badge">Waiting</div>
+                </div>
+                <div class="step-body" id="verdict-body">
+                    <div class="proof-row">
+                        <div class="proof-block full">
+                            <div class="proof-label">Character-by-Character Comparison</div>
+                            <div class="char-compare" id="charCompare"></div>
+                        </div>
+                    </div>
+                    <div class="proof-row">
+                        <div class="proof-block">
+                            <div class="proof-label">Alice Sent</div>
+                            <div class="proof-mono large cyan" id="finalOriginal">—</div>
+                        </div>
+                        <div class="proof-block">
+                            <div class="proof-label">Bob Received (Healed)</div>
+                            <div class="proof-mono large green" id="finalDecoded">—</div>
+                        </div>
+                    </div>
+                    <div class="metrics-row">
+                        <div class="metric-ring-wrap">
+                            <svg viewBox="0 0 100 100" class="ring-svg">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="6" />
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="#51cf66" stroke-width="6"
+                                    stroke-dasharray="264" stroke-dashoffset="264" id="finalAccCircle"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <div class="ring-val" id="finalAccVal">—</div>
+                            <div class="ring-label">Char Accuracy</div>
+                        </div>
+                        <div class="metric-ring-wrap">
+                            <svg viewBox="0 0 100 100" class="ring-svg">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="6" />
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="#00f0ff" stroke-width="6"
+                                    stroke-dasharray="264" stroke-dashoffset="264" id="finalResCircle"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <div class="ring-val" id="finalResVal">—</div>
+                            <div class="ring-label">Vector Fidelity</div>
+                        </div>
+                        <div class="metric-ring-wrap">
+                            <svg viewBox="0 0 100 100" class="ring-svg">
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="6" />
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="#b94fff" stroke-width="6"
+                                    stroke-dasharray="264" stroke-dashoffset="264" id="finalMatchCircle"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <div class="ring-val" id="finalMatchVal">—</div>
+                            <div class="ring-label">Exact Match</div>
+                        </div>
+                    </div>
+
+                    <!-- Result Banner -->
+                    <div class="result-banner" id="resultBanner" style="display:none;">
+                        <div class="result-icon" id="resultIcon"></div>
+                        <div class="result-text" id="resultText"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- TAB 2: DOCUMENTATION                                   -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div id="tab-docs" class="tab-content">
+        <div class="docs-container">
+            <div class="docs-header">
+                <h2>System Architecture & Theory</h2>
+                <p>Technical documentation for the Holographic Manifold Reconstruction protocol.</p>
+            </div>
+
+            <!-- Architecture Pipeline -->
+            <div class="doc-section glass-card">
+                <h3>Core Pipeline</h3>
+                <div class="arch-flow">
+                    <div class="arch-node">
+                        <div class="arch-icon cyan-bg">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="3" />
+                                <path d="M7 8h10M7 12h10M7 16h6" />
+                            </svg>
+                        </div>
+                        <h4>Alice's Encoder</h4>
+                        <ul>
+                            <li>String → Binary vectorization</li>
+                            <li>D = 10,000 Hyperdimensional mapping</li>
+                            <li>Circular Shift superposition</li>
+                            <li>Every char smeared across all dimensions</li>
+                        </ul>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-node">
+                        <div class="arch-icon red-bg">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <line x1="9" y1="9" x2="15" y2="15" />
+                                <line x1="15" y1="9" x2="9" y2="15" />
+                            </svg>
+                        </div>
+                        <h4>Eve's Attack</h4>
+                        <ul>
+                            <li>Intercept & measure photons</li>
+                            <li>Quantum state collapses</li>
+                            <li>Resend collapsed states</li>
+                            <li>30–40% QBER injection</li>
+                        </ul>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-node">
+                        <div class="arch-icon green-bg">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <h4>Bob's Neural Healer</h4>
+                        <ul>
+                            <li>Hopfield-inspired Attention AE</li>
+                            <li>Manifold Projection to Clean Subspace</li>
+                            <li>Topological + Entropy loss</li>
+                            <li>No access to Alice's original</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loss Function -->
+            <div class="doc-section glass-card">
+                <h3>Custom Loss Function</h3>
+                <div class="loss-eq">
+                    <span class="eq-L">ℒ</span> <span class="eq-op">=</span>
+                    <span class="eq-t1">ℒ<sub>recon</sub></span> <span class="eq-op">+</span>
+                    <span class="eq-beta">β</span><span class="eq-op">·</span>
+                    <span class="eq-t2">ℒ<sub>topological</sub></span>
+                </div>
+                <div class="loss-details">
+                    <div class="loss-item"><span class="dot cyan-dot"></span><strong>ℒ<sub>recon</sub></strong> — MSE
+                        reconstruction between healed and clean vectors</div>
+                    <div class="loss-item"><span class="dot purple-dot"></span><strong>ℒ<sub>topological</sub></strong>
+                        — Attention entropy minimization for sharp manifold assignment</div>
+                </div>
+            </div>
+
+            <!-- Key Concepts -->
+            <div class="doc-section glass-card">
+                <h3>Key Concepts</h3>
+                <div class="concept-grid">
+                    <div class="concept">
+                        <h4>Hyperdimensional Computing</h4>
+                        <p>Each character is mapped to a unique random 10,000-D bipolar vector. Characters are composed
+                            via circular shift and addition — distributing every bit of meaning across all dimensions.
+                        </p>
+                    </div>
+                    <div class="concept">
+                        <h4>Holographic Resilience</h4>
+                        <p>Because information is smeared across all dimensions, no single bit is critical. Even with
+                            35% destruction, the overall geometric "shape" of the vector survives.</p>
+                    </div>
+                    <div class="concept">
+                        <h4>Manifold Projection</h4>
+                        <p>The autoencoder learns prototype vectors representing valid messages. Noisy inputs are pulled
+                            toward the nearest prototype via attention-weighted cosine similarity — like a Hopfield
+                            energy basin.</p>
+                    </div>
+                    <div class="concept">
+                        <h4>No Classical Channel</h4>
+                        <p>Unlike standard QKD, this system does not require a secondary classical channel for error
+                            correction. Bob heals the stream using only the learned manifold structure.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="doc-section glass-card">
+                <h3>Implementation Stack</h3>
+                <div class="tech-list">
+                    <span class="tech-tag">Python 3.x</span>
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">NumPy</span>
+                    <span class="tech-tag">Hyperdimensional Computing</span>
+                    <span class="tech-tag">Hopfield Networks</span>
+                    <span class="tech-tag">Attention Mechanism</span>
+                    <span class="tech-tag">QKD Simulation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

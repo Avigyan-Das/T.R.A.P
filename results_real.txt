@@ -1,0 +1,201 @@
+========================================================================
+  REAL QKD HEALING PIPELINE — No Cheating, No Data Leaks
+========================================================================
+
+[1] Initializing encoder (shared codebook, D=10000)...
+
+[2] Checking for existing Neural Healer model...
+    SUCCESS: Loaded pre-trained model from C:\Users\User\Desktop\TRAP Protocol\qkd_healing\healer_model.pth
+    Skipping training phase.
+
+========================================================================
+  EVALUATION ON UNSEEN MESSAGES
+========================================================================
+
+────────────────────────────────────────────────────────────────────────
+  QBER = 30%
+────────────────────────────────────────────────────────────────────────
+
+  Message: "Hello Quantum World"
+    Bits flipped: 3,000 / 10,000
+    Raw decode:     [✓] "Hello Quantum World"  (100.0% chars, 3,000 bit errors)
+    Neural healer:  [✗] "Wq9u<pL|LDfHhGo_&}R"  (0.0% chars, 4,787 bit errors)
+    Re-encode heal: [✓] "Hello Quantum World"  (100.0% chars, 0 bit errors)
+
+  Message: "QKD is secure"
+    Bits flipped: 3,000 / 10,000
+    Raw decode:     [✓] "QKD is secure"  (100.0% chars, 3,000 bit errors)
+    Neural healer:  [✗] "[K94<I%RB ~=c"  (7.7% chars, 4,751 bit errors)
+    Re-encode heal: [✓] "QKD is secure"  (100.0% chars, 0 bit errors)
+
+  Message: "Eve cannot win"
+    Bits flipped: 3,000 / 10,000
+    Raw decode:     [✓] "Eve cannot win"  (100.0% chars, 3,000 bit errors)
+    Neural healer:  [✗] "~KZm&ZNnoa sB "  (21.4% chars, 4,502 bit errors)
+    Re-encode heal: [✓] "Eve cannot win"  (100.0% chars, 0 bit errors)
+
+  Message: "Photons carry secrets"
+    Bits flipped: 3,000 / 10,000
+    Raw decode:     [✓] "Photons carry secrets"  (100.0% chars, 3,000 bit errors)
+    Neural healer:  [✗] "\Kru3vFK2HyW[k _9lGq:"  (0.0% chars, 4,818 bit errors)
+    Re-encode heal: [✓] "Photons carry secrets"  (100.0% chars, 0 bit errors)
+
+  Message: "Trust the manifold"
+    Bits flipped: 3,000 / 10,000
+    Raw decode:     [✓] "Trust the manifold"  (100.0% chars, 3,000 bit errors)
+    Neural healer:  [✗] "+iLzX{-F0XyvE[XRLY"  (0.0% chars, 4,643 bit errors)
+    Re-encode heal: [✓] "Trust the manifold"  (100.0% chars, 0 bit errors)
+
+────────────────────────────────────────────────────────────────────────
+  QBER = 35%
+────────────────────────────────────────────────────────────────────────
+
+  Message: "Hello Quantum World"
+    Bits flipped: 3,500 / 10,000
+    Raw decode:     [✓] "Hello Quantum World"  (100.0% chars, 3,500 bit errors)
+    Neural healer:  [✗] "TKo|S1Uv}2FTr[Wt}Nj"  (5.3% chars, 4,781 bit errors)
+    Re-encode heal: [✓] "Hello Quantum World"  (100.0% chars, 0 bit errors)
+
+  Message: "QKD is secure"
+    Bits flipped: 3,500 / 10,000
+    Raw decode:     [✓] "QKD is secure"  (100.0% chars, 3,500 bit errors)
+    Neural healer:  [✗] "QkM~eC3^Z`=\{"  (7.7% chars, 4,847 bit errors)
+    Re-encode heal: [✓] "QKD is secure"  (100.0% chars, 0 bit errors)
+
+  Message: "Eve cannot win"
+    Bits flipped: 3,500 / 10,000
+    Raw decode:     [✓] "Eve cannot win"  (100.0% chars, 3,500 bit errors)
+    Neural healer:  [✗] "X>91(b v02i_] "  (0.0% chars, 4,682 bit errors)
+    Re-encode heal: [✓] "Eve cannot win"  (100.0% chars, 0 bit errors)
+
+  Message: "Photons carry secrets"
+    Bits flipped: 3,500 / 10,000
+    Raw decode:     [✓] "Photons carry secrets"  (100.0% chars, 3,500 bit errors)
+    Neural healer:  [✗] "spJSKZs@6N<D[Iq_0UC>~"  (4.8% chars, 4,871 bit errors)
+    Re-encode heal: [✓] "Photons carry secrets"  (100.0% chars, 0 bit errors)
+
+  Message: "Trust the manifold"
+    Bits flipped: 3,500 / 10,000
+    Raw decode:     [✓] "Trust the manifold"  (100.0% chars, 3,500 bit errors)
+    Neural healer:  [✗] "jp-i,Vaz|6FyaQ=0#}"  (0.0% chars, 4,801 bit errors)
+    Re-encode heal: [✓] "Trust the manifold"  (100.0% chars, 0 bit errors)
+
+────────────────────────────────────────────────────────────────────────
+  QBER = 40%
+────────────────────────────────────────────────────────────────────────
+
+  Message: "Hello Quantum World"
+    Bits flipped: 4,000 / 10,000
+    Raw decode:     [✗] "HFllU Muantuv WoGld"  (73.7% chars, 4,000 bit errors)
+    Neural healer:  [✗] "|6#dK%2vaIc}{k5_DNR"  (5.3% chars, 4,828 bit errors)
+    Re-encode heal: [✗] "HFllU Muantuv WoGld"  (73.7% chars, 2,253 bit errors)
+
+  Message: "QKD is secure"
+    Bits flipped: 4,000 / 10,000
+    Raw decode:     [✗] ";KD _s secure"  (84.6% chars, 4,000 bit errors)
+    Neural healer:  [✗] "1jYNEfjPm5y"_"  (0.0% chars, 4,855 bit errors)
+    Re-encode heal: [✗] ";KD _s secure"  (84.6% chars, 1,666 bit errors)
+
+  Message: "Eve cannot win"
+    Bits flipped: 4,000 / 10,000
+    Raw decode:     [✓] "Eve cannot win"  (100.0% chars, 4,000 bit errors)
+    Neural healer:  [✗] "waj#nZcvKg v]Q"  (7.1% chars, 4,586 bit errors)
+    Re-encode heal: [✓] "Eve cannot win"  (100.0% chars, 0 bit errors)
+
+  Message: "Photons carry secrets"
+    Bits flipped: 4,000 / 10,000
+    Raw decode:     [✗] "Phntons jarKy seorems"  (76.2% chars, 4,000 bit errors)
+    Neural healer:  [✗] "OS#Hv5rE0ZYK7G0`%1$`B"  (0.0% chars, 4,801 bit errors)
+    Re-encode heal: [✗] "Phntons jarKy seorems"  (76.2% chars, 2,154 bit errors)
+
+  Message: "Trust the manifold"
+    Bits flipped: 4,000 / 10,000
+    Raw decode:     [✗] "Trust theWmanifold"  (94.4% chars, 4,000 bit errors)
+    Neural healer:  [✗] "wYS#EW|CKRvvE{[zi2"  (0.0% chars, 4,784 bit errors)
+    Re-encode heal: [✗] "Trust theWmanifold"  (94.4% chars, 912 bit errors)
+
+────────────────────────────────────────────────────────────────────────
+  QBER = 45%
+────────────────────────────────────────────────────────────────────────
+
+  Message: "Hello Quantum World"
+    Bits flipped: 4,500 / 10,000
+    Raw decode:     [✗] "/eq[oJ{u;T6XR -M.un"  (21.1% chars, 4,500 bit errors)
+    Neural healer:  [✗] "7OjGDH|zoI;;[iJeyUH"  (0.0% chars, 5,098 bit errors)
+    Re-encode heal: [✗] "/eq[oJ{u;T6XR -M.un"  (21.1% chars, 4,255 bit errors)
+
+  Message: "QKD is secure"
+    Bits flipped: 4,500 / 10,000
+    Raw decode:     [✗] ".*AuJ] <PcurI"  (30.8% chars, 4,500 bit errors)
+    Neural healer:  [✗] ")9_] ZGvX2FR]"  (0.0% chars, 4,991 bit errors)
+    Re-encode heal: [✗] ".*AuJ] <PcurI"  (30.8% chars, 3,869 bit errors)
+
+  Message: "Eve cannot win"
+    Bits flipped: 4,500 / 10,000
+    Raw decode:     [✗] "4ve la!2OtKwM\"  (42.9% chars, 4,500 bit errors)
+    Neural healer:  [✗] "A)YKE\FvKTCjX;"  (0.0% chars, 4,733 bit errors)
+    Re-encode heal: [✗] "4ve la!2OtKwM\"  (42.9% chars, 3,403 bit errors)
+
+  Message: "Photons carry secrets"
+    Bits flipped: 4,500 / 10,000
+    Raw decode:     [✗] "ohitc%2)^$Mny s+cAaKs"  (33.3% chars, 4,500 bit errors)
+    Neural healer:  [✗] "VK4g}#,E^raC<ibx/W]q,"  (0.0% chars, 4,887 bit errors)
+    Re-encode heal: [✗] "ohitc%2)^$Mny s+cAaKs"  (33.3% chars, 3,871 bit errors)
+
+  Message: "Trust the manifold"
+    Bits flipped: 4,500 / 10,000
+    Raw decode:     [✗] "I4_Jt t{; m#UiJNo_"  (33.3% chars, 4,500 bit errors)
+    Neural healer:  [✗] "<W_] ;VN\\c4@:ot^Q"  (0.0% chars, 4,947 bit errors)
+    Re-encode heal: [✗] "I4_Jt t{; m#UiJNo_"  (33.3% chars, 3,755 bit errors)
+
+────────────────────────────────────────────────────────────────────────
+  QBER = 48%
+────────────────────────────────────────────────────────────────────────
+
+  Message: "Hello Quantum World"
+    Bits flipped: 4,800 / 10,000
+    Raw decode:     [✗] "lOv|H"dC@)t~/2AT|J8"  (5.3% chars, 4,800 bit errors)
+    Neural healer:  [✗] "RjMm3LAi=r $c?`;>NH"  (0.0% chars, 5,002 bit errors)
+    Re-encode heal: [✗] "lOv|H"dC@)t~/2AT|J8"  (5.3% chars, 4,827 bit errors)
+
+  Message: "QKD is secure"
+    Bits flipped: 4,800 / 10,000
+    Raw decode:     [✗] "Q~SV*s!acbb\%"  (15.4% chars, 4,800 bit errors)
+    Neural healer:  [✗] " SOm]jkQs9~D:"  (0.0% chars, 4,988 bit errors)
+    Re-encode heal: [✗] "Q~SV*s!acbb\%"  (15.4% chars, 4,460 bit errors)
+
+  Message: "Eve cannot win"
+    Bits flipped: 4,800 / 10,000
+    Raw decode:     [✗] "VA~bGQpDrs,1(l"  (0.0% chars, 4,800 bit errors)
+    Neural healer:  [✗] "QlSR(S`z"Nf-B?"  (0.0% chars, 4,991 bit errors)
+    Re-encode heal: [✗] "VA~bGQpDrs,1(l"  (0.0% chars, 4,821 bit errors)
+
+  Message: "Photons carry secrets"
+    Bits flipped: 4,800 / 10,000
+    Raw decode:     [✗] "=:mn+M\;5P@a*"rX"6h15"  (0.0% chars, 4,800 bit errors)
+    Neural healer:  [✗] "5^.gSZUspmv!0?P4 GkGA"  (0.0% chars, 4,962 bit errors)
+    Re-encode heal: [✗] "=:mn+M\;5P@a*"rX"6h15"  (0.0% chars, 4,940 bit errors)
+
+  Message: "Trust the manifold"
+    Bits flipped: 4,800 / 10,000
+    Raw decode:     [✗] "sVK=k\=.] n,D/I~td"  (11.1% chars, 4,800 bit errors)
+    Neural healer:  [✗] "cjSHp{='wQn>[GU;o "  (0.0% chars, 4,945 bit errors)
+    Re-encode heal: [✗] "sVK=k\=.] n,D/I~td"  (11.1% chars, 4,391 bit errors)
+
+========================================================================
+  SUMMARY — Neural Healer vs Raw Decode
+========================================================================
+
+  QBER     Raw Chars      Healed Chars     Re-enc Chars     Raw Bits↓    Healed Bits↓  
+     30%        100.0%            2.6%          100.0%        3,000          4,698
+     35%        100.0%            1.5%          100.0%        3,500          4,806
+     40%         95.1%            3.5%           95.1%        4,000          4,902
+     45%         29.5%            0.0%           29.5%        4,500          4,913
+     48%          4.8%            1.4%            4.8%        4,800          4,971
+
+  Key:
+  - 'Raw Chars' = SDR majority-vote decode on noisy vector (no healing)
+  - 'Healed Chars' = Decode after Neural Autoencoder denoises the vector
+  - 'Re-enc Chars' = Decode noisy → re-encode (codebook manifold projection)
+  - 'Bits↓' = remaining bit errors vs Alice's original vector
+
